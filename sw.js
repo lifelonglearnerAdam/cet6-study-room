@@ -1,8 +1,8 @@
 /* Cache the static study material only, never external audio, PDFs or user input. */
 'use strict';
 const prefix = 'cet6-study-room-shell-';
-const cacheName = prefix + 'bbbf0193ff389e';
-const assets = ["assets/app.js", "assets/hosted.js", "assets/library.js", "assets/objective.js", "assets/phone-qr.png", "assets/studios.js", "assets/style.css", "data/archive-notes.js", "data/archive.js", "data/archive.json", "data/corpus.json", "data/notes.js", "data/practice.js", "data/translation.js", "data/vocab.js", "data/writing.js", "index.html"];
+const cacheName = prefix + '3f82bc137a2cec';
+const assets = ["assets/app.js", "assets/hosted.js", "assets/library.js", "assets/long.js", "assets/objective.js", "assets/phone-qr.png", "assets/studios.js", "assets/style.css", "data/archive-notes.js", "data/archive.js", "data/archive.json", "data/corpus.json", "data/exam-pack-1.js", "data/exam-pack-2.js", "data/exam-pack-3.js", "data/exam-pack-4.js", "data/exam-pack-5.js", "data/notes.js", "data/practice.js", "data/translation-more.js", "data/translation.js", "data/vocab.js", "data/writing-more.js", "data/writing.js", "index.html"];
 const base = self.registration.scope;
 const allowed = new Set(assets.map(p => new URL(p,base).href));
 const shell = new URL('index.html',base).href;
