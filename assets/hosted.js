@@ -79,6 +79,14 @@ for (const event of ['loadedmetadata','play','seeking','timeupdate','error']) {
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => {
+    if(navigator.serviceWorker.controller){
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        const badge=document.getElementById('offline-info');
+        if(!badge || document.getElementById('refresh-study'))return;
+        const button=document.createElement('button');button.id='refresh-study';button.textContent='新版资料已就绪 · 刷新';
+        button.onclick=()=>location.reload();badge.after(button);notice('有新版资料。草稿已保存，可在页脚刷新。');
+      },{once:true});
+    }
     navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
       const badge = document.getElementById('offline-info');
       if (badge) badge.textContent = '文字练习已可离线打开 · 听力与 PDF 需联网';

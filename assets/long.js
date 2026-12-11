@@ -20,7 +20,7 @@ function bookTools(id){
 function sheetCard(id){
  const t=TR.find(x=>x.id===id);return `<article class="card"><div class="tags"><span class="tag">${hasListen(id)?'听力 + 阅读 · 55 题':'完整阅读 · 30 题'}</span>${!P[id].extra?'<span class="tag warm">可分段精听</span>':''}</div><h3>${paperName(id)}</h3><p><b>阅读：</b>${esc(topic[id][0])}；${esc(topic[id][1])}。${t?' <b>翻译：</b>'+esc(t.title)+'。':''}</p>${link('打开这份 HTML 长卷 →','#long/'+id,'btn primary')}<div class="actions">${hasListen(id)?link('只练听力','#practice/'+id+'/full',''):''} ${link('只练阅读','#practice/'+id+'/R1','')}</div></article>`;
 }
-function practiceDirectory(){return title('听力与阅读 · 直接做真题','7 套完整听力与阅读，另有 5 套完整阅读。做之前不显示答案；交卷后看中文解析，错题可单独回做。','03 / PRACTICE ROOM')+`<div class="actions">${link('今晚：听 2026.06 第二套','#practice/2026-06-2/full','btn primary')}${link('先用 4 分钟听一段','#practice/2026-06-2/L1','btn')}${link('看整卷目录','#long','btn')}</div><div class="subhead"><h2>按考次练</h2></div><div class="shelf">${sheetIds.map(sheetCard).join('')}</div>`;}
+function practiceDirectory(){return title('听力与阅读 · 直接做真题','7 套完整听力与阅读，另有 5 套完整阅读。做之前不显示答案；交卷后看中文解析，错题可单独回做。','03 / PRACTICE ROOM')+`<div class="actions">${link('边听边看原稿','#t','btn primary')}${link('盲听 2026.06 第二套','#practice/2026-06-2/full','btn')}${link('先用 4 分钟听一段','#practice/2026-06-2/L1','btn')}${link('看整卷目录','#long','btn')}</div><div class="subhead"><h2>按考次练</h2></div><div class="shelf">${sheetIds.map(sheetCard).join('')}</div>`;}
 views.long = id => {
  if(!P[id])return title('整卷长读','选一套，题目和文章就直接展开在本页。先做再核对，切换到其他题型时不必打开 PDF。','PAPERS / 长卷模式')+`<div class="now"><b>翻译比较弱？</b>　${link('连续读 20 段翻译真题 →','#transread','')}　可以只看中文，也可以逐段展开参考译文。</div><div class="subhead"><h2>12 份网页长卷</h2><small>共 535 道可判分客观题 · 24 篇仔细阅读</small></div><div class="shelf">${sheetIds.map(sheetCard).join('')}</div>`;
  const p=P[id],t=TR.find(v=>v.id===id),e=ES.find(v=>v.id===id);
@@ -30,7 +30,7 @@ views.long = id => {
   const [lo,hi]=SEC[sec],nums=range(lo,hi),key=id+'/'+sec,done=!!S.graded[key];
   const score=nums.filter(n=>S.answers[answerKey(id,n,sec)]===p.q[n].a).length;
   const selected=nums.filter(n=>S.answers[answerKey(id,n,sec)]).length;
-  const material=sec==='full'?`<p>先看选项，连续听完 25 题。听力稿和口播问意在提交后出现。</p>${player(BOOK[id].files.audio.local,true)}${done?transcript(id,'full'):''}`:readingMaterial(id,sec);
+  const material=sec==='full'?`<p>盲听时先看选项；想边听边读，可随时展开下方原稿。</p>${player(BOOK[id].files.audio.local,true)}${transcriptInline(id,'full')}`:readingMaterial(id,sec);
   return `<section id="sheet-${sec}" class="panel sheet-section"><div class="subhead"><h2>${display[sec]} · Q${lo}–${hi}</h2>${act('回到本卷目录','sheet-scroll','top')}</div>${material}<div class="subhead"><h3>本节答题卡</h3></div><div class="grid2">${nums.map(n=>qCard(id,n,done,sec)).join('')}</div><div class="toolbar spread"><b data-long-progress="${sec}">${done?'答对 '+score:'已选 '+selected} / ${nums.length}</b>${done?act('重做本节','resetgroup',key):act('提交本节并看讲解','grade',key,'primary')}</div></section>`;
  };
  const jumps=[...(e?[['writing','作文']]:[]),...secs.map(s=>[s,display[s]]),...(t?[['translation','翻译']]:[])];
