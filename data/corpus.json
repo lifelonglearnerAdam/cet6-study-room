@@ -1,0 +1,229 @@
+{
+  "base": "https://raw.githubusercontent.com/Aron0525/English-past-papers/3d9a092848106834a079c6bac322510bfdc4e234/",
+  "papers": [
+    {
+      "id": "2017-06-01",
+      "path": "zhenti-local/data/cet6/2017-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2017-06-02",
+      "path": "zhenti-local/data/cet6/2017-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2017-06-03",
+      "path": "zhenti-local/data/cet6/2017-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2017-12-01",
+      "path": "zhenti-local/data/cet6/2017-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2017-12-02",
+      "path": "zhenti-local/data/cet6/2017-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2017-12-03",
+      "path": "zhenti-local/data/cet6/2017-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2018-06-01",
+      "path": "zhenti-local/data/cet6/2018-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2018-06-02",
+      "path": "zhenti-local/data/cet6/2018-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2018-06-03",
+      "path": "zhenti-local/data/cet6/2018-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2018-12-01",
+      "path": "zhenti-local/data/cet6/2018-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2018-12-02",
+      "path": "zhenti-local/data/cet6/2018-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2018-12-03",
+      "path": "zhenti-local/data/cet6/2018-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2019-06-01",
+      "path": "zhenti-local/data/cet6/2019-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2019-06-02",
+      "path": "zhenti-local/data/cet6/2019-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2019-06-03",
+      "path": "zhenti-local/data/cet6/2019-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2019-12-01",
+      "path": "zhenti-local/data/cet6/2019-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2019-12-02",
+      "path": "zhenti-local/data/cet6/2019-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2019-12-03",
+      "path": "zhenti-local/data/cet6/2019-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2020-07-01",
+      "path": "zhenti-local/data/cet6/2020-07/01/read.clean.pdf"
+    },
+    {
+      "id": "2020-09-01",
+      "path": "zhenti-local/data/cet6/2020-09/01/read.clean.pdf"
+    },
+    {
+      "id": "2020-09-02",
+      "path": "zhenti-local/data/cet6/2020-09/02/read.clean.pdf"
+    },
+    {
+      "id": "2020-12-01",
+      "path": "zhenti-local/data/cet6/2020-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2020-12-02",
+      "path": "zhenti-local/data/cet6/2020-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2020-12-03",
+      "path": "zhenti-local/data/cet6/2020-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2021-06-01",
+      "path": "zhenti-local/data/cet6/2021-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2021-06-02",
+      "path": "zhenti-local/data/cet6/2021-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2021-06-03",
+      "path": "zhenti-local/data/cet6/2021-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2021-12-01",
+      "path": "zhenti-local/data/cet6/2021-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2021-12-02",
+      "path": "zhenti-local/data/cet6/2021-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2021-12-03",
+      "path": "zhenti-local/data/cet6/2021-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2022-06-01",
+      "path": "zhenti-local/data/cet6/2022-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2022-06-02",
+      "path": "zhenti-local/data/cet6/2022-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2022-06-03",
+      "path": "zhenti-local/data/cet6/2022-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2022-12-01",
+      "path": "zhenti-local/data/cet6/2022-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2022-12-02",
+      "path": "zhenti-local/data/cet6/2022-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2022-12-03",
+      "path": "zhenti-local/data/cet6/2022-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2023-06-01",
+      "path": "zhenti-local/data/cet6/2023-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2023-06-02",
+      "path": "zhenti-local/data/cet6/2023-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2023-06-03",
+      "path": "zhenti-local/data/cet6/2023-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2023-12-01",
+      "path": "zhenti-local/data/cet6/2023-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2023-12-02",
+      "path": "zhenti-local/data/cet6/2023-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2023-12-03",
+      "path": "zhenti-local/data/cet6/2023-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2024-06-01",
+      "path": "zhenti-local/data/cet6/2024-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2024-06-02",
+      "path": "zhenti-local/data/cet6/2024-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2024-06-03",
+      "path": "zhenti-local/data/cet6/2024-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2024-12-01",
+      "path": "zhenti-local/data/cet6/2024-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2024-12-02",
+      "path": "zhenti-local/data/cet6/2024-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2024-12-03",
+      "path": "zhenti-local/data/cet6/2024-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2025-06-01",
+      "path": "zhenti-local/data/cet6/2025-06/01/read.clean.pdf"
+    },
+    {
+      "id": "2025-06-02",
+      "path": "zhenti-local/data/cet6/2025-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2025-06-03",
+      "path": "zhenti-local/data/cet6/2025-06/03/read.clean.pdf"
+    },
+    {
+      "id": "2025-12-01",
+      "path": "zhenti-local/data/cet6/2025-12/01/read.clean.pdf"
+    },
+    {
+      "id": "2025-12-02",
+      "path": "zhenti-local/data/cet6/2025-12/02/read.clean.pdf"
+    },
+    {
+      "id": "2025-12-03",
+      "path": "zhenti-local/data/cet6/2025-12/03/read.clean.pdf"
+    },
+    {
+      "id": "2026-06-02",
+      "path": "zhenti-local/data/cet6/2026-06/02/read.clean.pdf"
+    },
+    {
+      "id": "2026-06-03",
+      "path": "zhenti-local/data/cet6/2026-06/03/read.clean.pdf"
+    }
+  ]
+}
