@@ -65,6 +65,42 @@
   }
   const done = u => history[u.key]?.last === day();
   const next = q => q.selected.map(k => byKey.get(k)).find(u => !done(u));
+  function diagnosis() {
+    const rows = typeOrder.map(type => {
+      let total=0, right=0, checked=0, drafts=0, open=0;
+      const reasons = new Map();
+      for (const u of units[type]) {
+        if (!u.graded) {
+          if (S.ticks['manual-'+u.key]) checked++;
+          else if (unitState(u)==='有草稿') drafts++;
+          continue;
+        }
+        const [first,last] = SEC[u.section];
+        if (S.graded[u.key]) checked++;
+        for (const n of range(first,last)) {
+          const key = answerKey(u.id,n,u.section);
+          if (S.graded[u.key]) {
+            total++;
+            if (S.answers[key]===P[u.id].q[n].a) right++;
+          }
+          const error=S.errors[u.id+':'+n];
+          if (error && !error.resolved) {
+            open++;
+            const reason=error.reason||'未标记';
+            reasons.set(reason,(reasons.get(reason)||0)+1);
+          }
+        }
+      }
+      const top=[...reasons].sort((a,b)=>b[1]-a[1])[0];
+      const score=total?`${right}/${total} · ${Math.round(100*right/total)}%`:drafts?`${drafts} 篇有草稿`:['translate','write'].includes(type)?'自主核对':'暂无判分';
+      return `<li><a href="${esc(unitDefault(type).href)}"><strong>${esc(GUIDE[type].name)}</strong>
+        <small>${checked}/${units[type].length} 组已核对 · ${score}</small></a>
+        ${top?link(`${open} 道待复盘 · ${top[0]}`,'#errors/'+(type==='close'?'reading':type),'micro'):''}</li>`;
+    });
+    return `<details class="paneldetails" id="diagnosis"><summary>各题型进度与常见错因</summary>
+      <p class="micro">正确率只计已判分的分组练习，空题计错。整套盲听和错题回做不重复计分。写作、翻译和听读只计自查进度。</p>
+      <ol class="day-list">${rows.join('')}</ol></details>`;
+  }
   views.daily = () => {
     const q = queue();
     const list = q.selected.map(k => byKey.get(k));
@@ -79,6 +115,7 @@
       <div class="day-options"><span>预计练习时长</span><div>${[15,30,60].map(n =>
         `<button data-act="daily-time" data-v="${n}" aria-pressed="${q.budget === n}">${n} 分</button>`).join('')}</div>
       ${todo ? link('继续 · '+GUIDE[todo.type].name+' →',todo.href,'btn') : link('去错题本','#errors','btn')}</div></section>
+      ${diagnosis()}
       <div class="day-tools"><h2>练习顺序</h2>${act('换一组未完成的练习','daily-shuffle')}</div>
       <ol class="day-list">${list.map((u,i) => `<li><b>${done(u)?'✓':String(i+1).padStart(2,'0')}</b>
         <a href="${esc(u.href)}"><small>${esc(GUIDE[u.type].name)} · 约 ${minutes[u.type]} 分钟 · ${done(u)?'下次复习 '+new Date(history[u.key].due*86400000).toISOString().slice(5,10):esc(describe(u,q.today)[1])}</small>
@@ -90,7 +127,7 @@
   handlers['daily-rate'] = value => {
     if (!currentUnit || done(currentUnit)) return;
     const key = currentUnit.key;
-    const level = value === 'again' ? 0 : Math.min(4,(history[key]?.level ?? -1)+1);
+    const level = value === 'again' || errors(currentUnit) ? 0 : Math.min(4,(history[key]?.level ?? -1)+1);
     history[key] = {last:day(), due:day()+intervals[level], level};
     save();
     const target = next(queue());
