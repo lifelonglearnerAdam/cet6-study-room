@@ -131,6 +131,7 @@ function workspace(u,parts){
  return switchboard(u)+`<section class="active-unit" data-active-type="${u.type}" aria-label="当前练习">
  <div class="unit-caption"><div><div class="micro">${esc(b)}</div><h2>${esc(titleText)}</h2></div><span class="tag">${u.type==='write'?esc(ES.find(e=>e.id===u.id).form||'给定首句'):u.type==='translate'?esc(TR.find(t=>t.id===u.id).tag):u.graded?'真题 · 可判分':'原声跟读'}</span></div>
  ${quickGuide(u.type)}${slimExercise(u,parts)}${self}${extra}</section>
+ ${window.dailyControls?.(u)||''}
  <div class="unit-end"><a href="#s/${u.type}">看${GUIDE[u.type].name}技巧</a>${next?act('下一'+GUIDE[u.type].label+' →','pick-step','1','primary'):act('回到题型选择','top-unit')}</div>
  ${plansPanel()}${detail('模考和历史资料',`<p>需要计时模拟时，再切换到完整试卷。分组练习的听力答案和整套盲听分开保存。</p><div class="actions">${link('整套盲听','#practice/2026-06-2/full','btn')}${link('选择模考卷','#long','btn')}${link('历年 PDF 与原始录音','#archive','btn')}${link('考场速查','#guide','btn')}</div>`)}`;
 }
