@@ -9,17 +9,17 @@ window.CET6_WEB = {
     u.hash = '';
     const source = u.href;
     const alt = window.CET6_AUDIO_BACKUPS[source];
-    const fragment = match ? ` · ${formatTime(start)}–${formatTime(end)}` : '';
+    const fragment = match ? `本组 ${formatTime(end-start)} · 到末尾自动暂停` : '完整录音 · 点播放开始';
     return `<div class="web-audio">
       <audio id="study-audio" controls playsinline preload="none"
         aria-label="${blind ? '整套听力' : '真题听力'}" src="${esc(src)}"
         data-main="${esc(source)}" data-start="${start}" data-end="${end}"
         data-base-start="${start}" data-base-end="${end}"></audio>
-      <p class="micro audio-info" role="status">点播放后联网读取${match ? '本组' : '整卷'}录音${fragment}。</p>
+      <p class="micro audio-info" role="status">${fragment}</p>
       <div class="actions tight">
         ${blind ? '' : act('↶ 回听 5 秒','rewind') + (match ? act('重播本组','web-replay') : '') + `<label>语速 ${select('speed',[[0.85,'0.85×'],[1,'1×'],[1.15,'1.15×']],1)}</label>`}
-        ${external('直接打开录音',src,'micro')}
         ${alt ? act('切换播放源','web-switch') : ''}
+        <details class="alt-audio"><summary class="micro">播放帮助</summary><p class="micro">如果未出声，请检查音量或切换播放源。${external('单独打开音频',src,'micro')}</p></details>
       </div></div>`;
   }
 };
@@ -56,6 +56,7 @@ handlers['web-switch'] = () => {
   a.dataset.end = end ? String(end + offset) : '0';
   a.src = (backup ? alt.url : source) + (end ? `#t=${a.dataset.start},${a.dataset.end}` : '');
   a.load();
+  if($('#speed'))a.playbackRate=Number($('#speed').value);
   sayAudio(a, backup ? '已切到备用录音源。' : '已切回首选录音源。');
   playAudio(a);
 };
