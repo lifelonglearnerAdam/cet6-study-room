@@ -1,8 +1,8 @@
 /* Cache the static study material only, never external audio, PDFs or user input. */
 'use strict';
 const prefix = 'cet6-study-room-shell-';
-const cacheName = prefix + '906e3451249103';
-const assets = ["assets/app.js", "assets/handbook.js", "assets/hosted.js", "assets/library.js", "assets/long.js", "assets/objective.js", "assets/phone-qr.png", "assets/studios.js", "assets/style.css", "assets/supplement.css", "assets/tips.js", "assets/transcripts.js", "assets/urban-chart.png", "assets/workspace.css", "assets/workspace.js", "data/archive-notes.js", "data/archive.js", "data/archive.json", "data/corpus.json", "data/cues.js", "data/exam-pack-1.js", "data/exam-pack-2.js", "data/exam-pack-3.js", "data/exam-pack-4.js", "data/exam-pack-5.js", "data/listening-topics.js", "data/notes.js", "data/practice.js", "data/scripts-1.js", "data/scripts-2.js", "data/techniques.js", "data/translation-more.js", "data/translation.js", "data/vocab.js", "data/writing-forms.js", "data/writing-more.js", "data/writing.js", "index.html"];
+const cacheName = prefix + 'daily-practice-1';
+const assets = ["assets/daily.js", "assets/daily.css", "assets/app.js", "assets/handbook.js", "assets/hosted.js", "assets/library.js", "assets/long.js", "assets/objective.js", "assets/phone-qr.png", "assets/studios.js", "assets/style.css", "assets/supplement.css", "assets/tips.js", "assets/transcripts.js", "assets/urban-chart.png", "assets/workspace.css", "assets/workspace.js", "data/archive-notes.js", "data/archive.js", "data/archive.json", "data/corpus.json", "data/cues.js", "data/exam-pack-1.js", "data/exam-pack-2.js", "data/exam-pack-3.js", "data/exam-pack-4.js", "data/exam-pack-5.js", "data/listening-topics.js", "data/notes.js", "data/practice.js", "data/scripts-1.js", "data/scripts-2.js", "data/techniques.js", "data/translation-more.js", "data/translation.js", "data/vocab.js", "data/writing-forms.js", "data/writing-more.js", "data/writing.js", "index.html"];
 const base = self.registration.scope;
 const allowed = new Set(assets.map(p => new URL(p,base).href));
 const shell = new URL('index.html',base).href;

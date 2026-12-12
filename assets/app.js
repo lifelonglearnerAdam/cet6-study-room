@@ -36,7 +36,7 @@ function render(){
  if(!Object.hasOwn(views,current[0]))current=['home'];
  const slug=current[0];main.classList.toggle('nogloss',S.pref.gloss===false);renderSide=null;
  main.innerHTML=studyContent(current);
- const selected=['t','s','vocab','errors'].includes(slug)?slug:slug==='retry'?'errors':'home';
+ const selected=['daily','t','s','vocab','errors'].includes(slug)?slug:slug==='retry'?'errors':'home';
  $$('#nav a').forEach(a=>{if(a.hash==='#'+selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  if(renderSide)renderSide();
  document.title=(currentUnit?GUIDE[currentUnit.type].name:main.querySelector('h1')?.textContent||'复习')+' · 六级自习室';
